@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Normal Water Bottle</title>
+  <meta name="description" content="A clean, fast product demo and hydration tracker for the Normal Water Bottle." />
+  <style>
+    :root{
+      --bg:#0e0f13;
+      --panel:#141722;
+      --panel-2:#10131c;
+      --muted:#9aa3b2;
+      --text:#e8ecf3;
+      --accent:#3ab4ff;
+      --accent-2:#00a2ff;
+      --ok:#20d27d;
+      --warn:#ffb800;
+      --danger:#ff4b55;
+      --shadow: 0 10px 30px rgba(0,0,0,0.35), 0 2px 10px rgba(0,0,0,0.25);
+      --radius: 16px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background: radial-gradient(1100px 600px at 10% -10%, #1b2134, transparent 55%),
+                  radial-gradient(900px 500px at 110% 10%, #111725, transparent 45%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.5;
+    }
+    a{color:inherit}
+    .wrap{
+      max-width:1140px;
+      margin:0 auto;
+      padding:24px;
+    }
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:20px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-weight:700;
+      letter-spacing:0.3px;
+      font-size:18px;
+    }
+    .brand-badge{
+      width:34px;height:34px;border-radius:10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display:grid;place-items:center;
+      box-shadow:var(--shadow);
+    }
+    .brand-badge svg{filter:drop-shadow(0 2px 6px rgba(0,0,0,.3))}
+    .right-tools{
+      display:flex;gap:10px;align-items:center;
+    }
+    .toggle{
+      background:var(--panel);border:1px solid #23283a;color:var(--text);
+      border-radius:12px;padding:8px 12px;cursor:pointer;display:flex;align-items:center;gap:8px;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap:24px;
+    }
+    @media (max-width: 880px){
+      .grid{grid-template-columns: 1fr}
+    }
+    .card{
+      background:linear-gradient(180deg, var(--panel), var(--panel-2));
+      border:1px solid #242a3f;
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+    .card.pad{padding:16px}
+    .hero{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:0;
+    }
+    @media(max-width: 880px){
+      .hero{grid-template-columns:1fr}
+    }
+    .bottle-pane{
+      min-height:520px;
+      display:flex;align-items:center;justify-content:center;
+      position:relative;
+      overflow:hidden;
+      border-right:1px solid #20263a;
+      border-top-right-radius:0;border-bottom-right-radius:0;
+    }
+    @media(max-width:880px){
+      .bottle-pane{
+        border-right:none;border-bottom:1px solid #20263a;
+        border-bottom-left-radius:0;border-bottom-right-radius:0;
+      }
+    }
+    .controls-pane{
+      padding:18px;
+      border-top-left-radius:0;border-bottom-left-radius:0;
+      display:flex;flex-direction:column;gap:14px;
+    }
+    .subtle{color:var(--muted);font-size:13px}
+    h1{
+      margin:0 0 6px 0;font-size:28px;letter-spacing:.2px;
+    }
+    .price{
+      font-size:24px;font-weight:700;margin:8px 0 4px;
+      background: linear-gradient(90deg, #fff, #bfe8ff);
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+    }
+    .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .pill{
+      background:#0f1422;border:1px solid #2d3551;color:#d9e2f1;
+      padding:10px 12px;border-radius:12px;gap:8px;display:inline-flex;align-items:center;cursor:pointer;
+    }
+    .pill input{display:none}
+    .pill.active{outline:2px solid var(--accent); border-color:transparent}
+    .swatches{display:flex;gap:10px;margin-top:6px;flex-wrap:wrap}
+    .sw{
+      width:28px;height:28px;border-radius:50%;
+      border:2px solid #2a3148; cursor:pointer; position:relative;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08);
+    }
+    .sw.active{outline:2px solid var(--accent)}
+    .cta{
+      display:flex;gap:10px;margin-top:8px;flex-wrap:wrap
+    }
+    .btn{
+      border:none;padding:12px 16px;border-radius:12px;cursor:pointer;font-weight:700;letter-spacing:.2px
+    }
+    .btn.primary{
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      color:#001221;box-shadow: 0 8px 20px rgba(0, 162, 255, .35);
+    }
+    .btn.ghost{
+      background:#0f1422;border:1px solid #263052;color:#bcd6ff
+    }
+    .mini{
+      font-size:12px;padding:6px 8px;border-radius:10px;border:1px solid #2a2f46;background:#111526;color:#c7d1e6
+    }
+    .specs{
+      display:grid;grid-template-columns: repeat(2, 1fr);gap:10px;margin-top:8px
+    }
+    .spec{background:#0f1422;border:1px solid #222842;padding:10px;border-radius:12px}
+    .spec b{display:block}
+    .toast{
+      position:fixed;right:16px;bottom:16px;background:#0f1726;border:1px solid #263052;color:#e6f1ff;padding:10px 12px;border-radius:12px;opacity:0;transform:translateY(10px);transition:all .25s
+    }
+    .toast.show{opacity:1;transform:translateY(0)}
+    /* Bottle + waves */
+    .stage{
+      width:100%;max-width:380px;aspect-ratio: 3/5;
+      position:relative; display:flex;align-items:center;justify-content:center;
+      filter: drop-shadow(0 24px 40px rgba(0,0,0,.35));
+    }
+    .stage .glow{
+      position:absolute;inset:-30% -10% -10% -10%;pointer-events:none;
+      background: radial-gradient(60% 30% at 50% 10%, color-mix(in oklab, var(--accent), transparent 60%), transparent 70%),
+                  radial-gradient(80% 60% at 50% 120%, color-mix(in oklab, var(--accent-2), transparent 75%), transparent 80%);
+      opacity:.7;filter: blur(22px);z-index:0
+    }
+    .bottle-svg{position:relative;z-index:1;width:90%;height:auto}
+    .level-slider{
+      position:absolute;right:10px;top:10px;background:#0f1422;border:1px solid #263052;border-radius:12px;padding:10px;width:54px;text-align:center
+    }
+    .level-slider input{writing-mode: bt-lr; -webkit-appearance: slider-vertical; appearance: slider-vertical; height:180px; width:28px}
+    .level-slider label{display:block;font-size:11px;color:#9fb7dd;margin-top:6px}
+    /* Hydration */
+    .hydro{
+      padding:16px; display:grid; grid-template-columns: 1fr 1.2fr; gap:16px;
+    }
+    @media (max-width: 720px){
+      .hydro{grid-template-columns:1fr}
+    }
+    .ring{
+      background:#0f1422;border:1px solid #222842;border-radius:14px;padding:14px;display:flex;align-items:center;justify-content:center;gap:14px
+    }
+    .ring svg{width:140px;height:140px}
+    .ring .label{
+      position:absolute;width:140px;height:140px;display:grid;place-items:center;pointer-events:none
+    }
+    .ring .label b{font-size:24px}
+    .ring .label span{font-size:12px;color:var(--muted)}
+    .ring-wrap{position:relative}
+    .meter{
+      display:flex;gap:8px;flex-wrap:wrap
+    }
+    .meter .btn{padding:10px 12px;border-radius:12px;border:1px solid #2e3550;background:#10162a;color:#d8e6ff}
+    .meter .btn:hover{border-color:#3b4366}
+    .grid-2{
+      display:grid;grid-template-columns:1fr 1fr;gap:8px
+    }
+    input[type="number"], select, input[type="range"], input[type="text"]{
+      background:#0f1422;border:1px solid #263052;color:#e6f1ff;border-radius:10px;padding:10px;width:100%
+    }
+    .muted{color:var(--muted)}
+    .features{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px
+    }
+    @media(max-width:720px){
+      .features{grid-template-columns:1fr 1fr}
+    }
+    .feature{
+      background:#0f1422;border:1px solid #222842;border-radius:12px;padding:10px;font-size:13px;color:#cfe2ff
+    }
+    .feature b{display:block;font-size:12px;color:#89a7d9}
+    .tiny{font-size:11px;color:#8aa0c8}
+    .credit{font-size:12px;color:#7f8aa3;margin-top:10px}
+    /* Focus outline */
+    .btn:focus, .pill:focus, .sw:focus, input:focus, select:focus{outline:2px solid var(--accent); outline-offset:2px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#001221">
+            <path d="M5 16.5C5 12.36 8.36 9 12.5 9h2A4.5 4.5 0 0 1 19 13.5c0 4.14-3.36 7.5-7.5 7.5S5 20.64 5 16.5Z"></path>
+            <path d="M11 4h4a3 3 0 0 1 3 3v.5a2.5 2.5 0 0 1-2.5 2.5H11V4Z" opacity=".7"></path>
+          </svg>
+        </div>
+        Normal
+        <span class="subtle">Water Bottle</span>
+      </div>
+      <div class="right-tools">
+        <button class="toggle" id="themeBtn" aria-label="Toggle accent color">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.76 4.84l-1.8-1.79L3.17 4.84l1.79 1.8 1.8-1.8zM1 13h3v-2H1v2zm10-9h-2v3h2V4zm7.07 1.05l-1.79-1.8-1.41 1.41 1.79 1.8 1.41-1.41zM17 11h-6v6h2v-4h4v-2zm-5 9h2v-3h-2v3zm7-7h3v-2h-3v2z"/></svg>
+          Accents
+        </button>
+      </div>
+    </header>
+
+    <section class="card hero">
+      <div class="bottle-pane">
+        <div class="stage">
+          <div class="glow"></div>
+          <!-- SVG Bottle -->
+          <svg class="bottle-svg" viewBox="0 0 220 520" aria-labelledby="bottleTitle bottleDesc" role="img">
+            <title id="bottleTitle">Normal Water Bottle Preview</title>
+            <desc id="bottleDesc">A stylized bottle with animated water waves that reflect the selected fill level.</desc>
+            <defs>
+              <linearGradient id="glassGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ffffff" stop-opacity=".18"/>
+                <stop offset="1" stop-color="#9bd5ff" stop-opacity=".06"/>
+              </linearGradient>
+              <linearGradient id="capGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#e8f3ff" stop-opacity=".9"/>
+                <stop offset="1" stop-color="#bfdcff" stop-opacity=".7"/>
+              </linearGradient>
+              <linearGradient id="accentGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="var(--accent)"/>
+                <stop offset="1" stop-color="var(--accent-2)"/>
+              </linearGradient>
+              <clipPath id="bottleClip">
+                <!-- Bottle silhouette for clipping water -->
+                <path id="bottlePath" d="M60 480
+                  Q 110 510 160 480
+                  L 160 276
+                  Q 160 250 142 238
+                  L 138 235
+                  L 138 190
+                  Q 138 170 122 170
+                  L 98 170
+                  Q 82 170 82 190
+                  L 82 235
+                  L 78 238
+                  Q 60 250 60 276
+                  Z" />
+              </clipPath>
+            </defs>
+
+            <!-- Bottle shadow -->
+            <ellipse cx="110" cy="500" rx="65" ry="16" fill="rgba(0,0,0,.35)"></ellipse>
+
+            <!-- Water group clipped to bottle -->
+            <g clip-path="url(#bottleClip)">
+              <!-- Water background -->
+              <rect x="40" y="150" width="140" height="340" fill="url(#accentGrad)" opacity=".25"></rect>
+              <!-- Waves -->
+              <g id="waves" transform="translate(0, 0)">
+                <path id="wave1" d="" fill="url(#accentGrad)" opacity=".9"></path>
+                <path id="wave2" d="" fill="url(#accentGrad)" opacity=".55"></path>
+              </g>
+            </g>
+
+            <!-- Bottle glass outline -->
+            <path d="M60 480
+              Q 110 510 160 480
+              L 160 276
+              Q 160 250 142 238
+              L 138 235
+              L 138 190
+              Q 138 170 122 170
+              L 98 170
+              Q 82 170 82 190
+              L 82 235
+              L 78 238
+              Q 60 250 60 276
+              Z"
+              fill="url(#glassGrad)" stroke="color-mix(in oklab, var(--accent), white 30%)" stroke-opacity=".35" stroke-width="2.2"></path>
+
+            <!-- Cap -->
+            <rect x="88" y="150" width="44" height="20" rx="6" fill="url(#capGrad)" stroke="color-mix(in oklab, var(--accent), white 35%)" stroke-opacity=".35"></rect>
+            <rect x="84" y="142" width="52" height="10" rx="5" fill="url(#accentGrad)"></rect>
+
+            <!-- Label band -->
+            <rect x="72" y="315" width="76" height="74" rx="10" fill="url(#accentGrad)" opacity=".15" stroke="color-mix(in oklab, var(--accent), white 30%)" stroke-opacity=".18"></rect>
+            <text x="110" y="357" fill="#dff1ff" text-anchor="middle" font-weight="700" style="font-size:14px; letter-spacing:.6px; opacity:.85">NORMAL</text>
+          </svg>
+
+          <div class="level-slider" title="Adjust preview fill">
+            <input id="fillSlider" type="range" min="0" max="100" value="60" aria-label="Bottle fill level">
+            <label for="fillSlider" class="tiny">Preview Fill</label>
+          </div>
+        </div>
+      </div>
+      <div class="card controls-pane">
+        <div class="subtle">Product</div>
+        <h1>Normal Water Bottle</h1>
+        <div class="tiny">Double-wall stainless, leak-proof twist cap, and a soft matte finish.</div>
+        <div class="price" id="priceLabel">$15</div>
+
+        <div>
+          <div class="subtle">Choose size</div>
+          <div class="row" id="sizeRow" role="radiogroup" aria-label="Choose bottle size">
+            <label class="pill active"><input type="radio" name="size" value="500">500 ml</label>
+            <label class="pill"><input type="radio" name="size" value="750">750 ml</label>
+            <label class="pill"><input type="radio" name="size" value="1000">1 L</label>
+          </div>
+        </div>
+
+        <div>
+          <div class="subtle">Color</div>
+          <div class="swatches" id="swatches">
+            <button class="sw active" data-accent="#3ab4ff,#00a2ff" style="background: linear-gradient(135deg,#3ab4ff,#00a2ff)" aria-label="Sky"></button>
+            <button class="sw" data-accent="#6ef0c1,#21d27d" style="background: linear-gradient(135deg,#6ef0c1,#21d27d)" aria-label="Mint"></button>
+            <button class="sw" data-accent="#ffd166,#ff8c37" style="background: linear-gradient(135deg,#ffd166,#ff8c37)" aria-label="Sunset"></button>
+            <button class="sw" data-accent="#cdb8ff,#7e5cff" style="background: linear-gradient(135deg,#cdb8ff,#7e5cff)" aria-label="Lavender"></button>
+            <button class="sw" data-accent="#ff7aa2,#ff4b55" style="background: linear-gradient(135deg,#ff7aa2,#ff4b55)" aria-label="Rose"></button>
+          </div>
+        </div>
+
+        <div class="cta">
+          <button class="btn primary" id="addBtn">
+            Add to cart • <span id="ctaPrice">$15</span>
+          </button>
+          <button class="btn ghost" id="saveLookBtn" title="Save your configuration">Save look</button>
+        </div>
+
+        <div class="specs">
+          <div class="spec">
+            <b>Insulation</b>
+            24h cold • 12h hot
+          </div>
+          <div class="spec">
+            <b>Materials</b>
+            18/8 stainless steel, BPA‑free
+          </div>
+          <div class="spec">
+            <b>Weight</b>
+            310–390 g
+          </div>
+          <div class="spec">
+            <b>Finish</b>
+            Soft-touch powder coat
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card hydro" aria-label="Hydration tracker">
+      <div class="ring">
+        <div class="ring-wrap">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <defs>
+              <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="var(--accent)"></stop>
+                <stop offset="1" stop-color="var(--accent-2)"></stop>
+              </linearGradient>
+            </defs>
+            <circle cx="60" cy="60" r="50" fill="none" stroke="#10152a" stroke-width="14"></circle>
+            <circle id="ringProgress" cx="60" cy="60" r="50" fill="none" stroke="url(#ringGrad)" stroke-width="14"
+              stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="314" stroke-dashoffset="314"></circle>
+          </svg>
+          <div class="label">
+            <div>
+              <b id="pctLabel">0%</b><br>
+              <span id="mlLabel">0 / 2000 ml</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="row" style="justify-content:space-between">
+          <div>
+            <b>Hydration</b>
+            <div class="tiny">Track your water today</div>
+          </div>
+          <button class="mini" id="resetHydroBtn">Reset</button>
+        </div>
+        <div class="grid-2" style="margin-top:10px">
+          <div>
+            <label class="tiny">Daily goal (ml)</label>
+            <input type="number" id="goalInput" min="500" step="50" value="2000">
+          </div>
+          <div>
+            <label class="tiny">Consumed (ml)</label>
+            <input type="number" id="consumedInput" min="0" step="50" value="0">
+          </div>
+        </div>
+        <div class="meter" style="margin-top:10px">
+          <button class="btn" data-add="50">+50 ml</button>
+          <button class="btn" data-add="150">+150 ml</button>
+          <button class="btn" data-add="250">+250 ml</button>
+          <button class="btn" data-add="500">+500 ml</button>
+          <button class="btn" id="undoBtn">Undo</button>
+        </div>
+        <div class="tiny" style="margin-top:6px">Tip: Set your goal, then tap a button each time you drink. Your progress ring and bottle color follow your accent.</div>
+      </div>
+    </section>
+
+    <section class="card pad">
+      <div class="features">
+        <div class="feature">
+          <b>Leak-proof</b>
+          Precision thread and dual silicone gasket cap.
+        </div>
+        <div class="feature">
+          <b>Easy clean</b>
+          Wide mouth fits ice cubes and makes rinsing simple.
+        </div>
+        <div class="feature">
+          <b>Fits anywhere</b>
+          Slim profile slides into bags and cup holders.
+        </div>
+        <div class="feature">
+          <b>Planet minded</b>
+          Replaces 1,000+ disposables a year.
+        </div>
+        <div class="feature">
+          <b>Durable</b>
+          Powder coat resists chips and scratches.
+        </div>
+        <div class="feature">
+          <b>Lifetime</b>
+          Backed by our no‑rust warranty.
+        </div>
+      </div>
+      <div class="credit">This is a demo UI for a water bottle product and a simple hydration tracker. No external libraries required.</div>
+    </section>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">Added to cart</div>
+  </div>
+
+  <script>
+    // State
+    const state = {
+      size: 750,
+      priceMap: { 500: 12, 750: 15, 1000: 18 },
+      accent1: '#3ab4ff',
+      accent2: '#00a2ff',
+      fill: 60,
+      lastDelta: 0, // for undo
+      goal: 2000,
+      consumed: 0
+    };
+
+    // Elements
+    const priceLabel = document.getElementById('priceLabel');
+    const ctaPrice = document.getElementById('ctaPrice');
+    const sizeRow = document.getElementById('sizeRow');
+    const swatches = document.getElementById('swatches');
+    const themeBtn = document.getElementById('themeBtn');
+    const addBtn = document.getElementById('addBtn');
+    const toast = document.getElementById('toast');
+    const saveLookBtn = document.getElementById('saveLookBtn');
+
+    const fillSlider = document.getElementById('fillSlider');
+    const wavesGroup = document.getElementById('waves');
+    const wave1 = document.getElementById('wave1');
+    const wave2 = document.getElementById('wave2');
+
+    const ringProgress = document.getElementById('ringProgress');
+    const pctLabel = document.getElementById('pctLabel');
+    const mlLabel = document.getElementById('mlLabel');
+    const goalInput = document.getElementById('goalInput');
+    const consumedInput = document.getElementById('consumedInput');
+    const resetHydroBtn = document.getElementById('resetHydroBtn');
+    const undoBtn = document.getElementById('undoBtn');
+
+    // Utilities
+    const clamp = (v,min,max)=>Math.max(min,Math.min(max,v));
+    function setAccent(a1, a2){
+      document.documentElement.style.setProperty('--accent', a1);
+      document.documentElement.style.setProperty('--accent-2', a2);
+    }
+    function formatMoney(n){ return '$' + n; }
+
+    // Price/size
+    function updatePrice(){
+      const price = state.priceMap[state.size];
+      priceLabel.textContent = formatMoney(price);
+      ctaPrice.textContent = formatMoney(price);
+    }
+
+    // Size control
+    sizeRow.querySelectorAll('label.pill').forEach(lbl=>{
+      lbl.addEventListener('click', (e)=>{
+        sizeRow.querySelectorAll('.pill').forEach(p=>p.classList.remove('active'));
+        lbl.classList.add('active');
+        const val = Number(lbl.querySelector('input').value);
+        state.size = val;
+        updatePrice();
+        // fun micro animation on waves
+        microPulse();
+      });
+    });
+
+    // Color swatches
+    swatches.querySelectorAll('.sw').forEach(sw=>{
+      sw.addEventListener('click', ()=>{
+        swatches.querySelectorAll('.sw').forEach(s=>s.classList.remove('active'));
+        sw.classList.add('active');
+        const [a1, a2] = sw.dataset.accent.split(',');
+        state.accent1 = a1; state.accent2 = a2;
+        setAccent(a1, a2);
+        updateWavePaths(); // ensure repaint
+        microPulse();
+        persistConfig();
+      });
+    });
+
+    // Theme shuffle (rotates through presets)
+    const presets = [
+      ['#3ab4ff','#00a2ff'],
+      ['#6ef0c1','#21d27d'],
+      ['#ffd166','#ff8c37'],
+      ['#cdb8ff','#7e5cff'],
+      ['#ff7aa2','#ff4b55']
+    ];
+    themeBtn.addEventListener('click', ()=>{
+      // pick next different from current
+      const cur = `${state.accent1},${state.accent2}`;
+      let idx = presets.findIndex(p => p.join(',')===cur);
+      idx = (idx+1) % presets.length;
+      const [a1,a2] = presets[idx];
+      state.accent1=a1;state.accent2=a2;
+      setAccent(a1,a2);
+      // mark swatch if exists
+      swatches.querySelectorAll('.sw').forEach(s=>{
+        s.classList.toggle('active', s.dataset.accent===`${a1},${a2}`);
+      });
+      microPulse();
+      persistConfig();
+    });
+
+    // Add to cart toast
+    addBtn.addEventListener('click', ()=>{
+      toast.textContent = `Added Normal Bottle • ${state.size} ml • ${formatMoney(state.priceMap[state.size])}`;
+      toast.classList.add('show');
+      setTimeout(()=>toast.classList.remove('show'), 1800);
+    });
+
+    // Save configuration
+    saveLookBtn.addEventListener('click', ()=>{
+      persistConfig(true);
+      toast.textContent = 'Saved your look';
+      toast.classList.add('show');
+      setTimeout(()=>toast.classList.remove('show'), 1500);
+    });
+
+    function persistConfig(explicit=false){
+      const cfg = {
+        size: state.size,
+        accent1: state.accent1,
+        accent2: state.accent2,
+        fill: state.fill
+      };
+      localStorage.setItem('normalBottleCfg', JSON.stringify(cfg));
+      if(explicit){
+        // no-op beyond toast triggered above
+      }
+    }
+    function loadConfig(){
+      try{
+        const raw = localStorage.getItem('normalBottleCfg');
+        if(!raw) return;
+        const cfg = JSON.parse(raw);
+        if(cfg.size){
+          state.size = Number(cfg.size);
+          sizeRow.querySelectorAll('.pill').forEach(p=>{
+            p.classList.toggle('active', Number(p.querySelector('input').value)===state.size);
+          });
+        }
+        if(cfg.accent1 && cfg.accent2){
+          state.accent1 = cfg.accent1; state.accent2 = cfg.accent2;
+          setAccent(cfg.accent1, cfg.accent2);
+          swatches.querySelectorAll('.sw').forEach(s=>{
+            s.classList.toggle('active', s.dataset.accent===`${cfg.accent1},${cfg.accent2}`);
+          });
+        }
+        if(typeof cfg.fill === 'number'){
+          state.fill = clamp(cfg.fill, 0, 100);
+          fillSlider.value = state.fill;
+        }
+      }catch(e){}
+    }
+
+    // Bottle waves
+    const bottleTop = 180; // top area for water start (inside)
+    const bottleBottom = 480; // bottom Y inside
+    function wavePath(width, amp, y, k){
+      // generate a smooth sine-like path across bottle width
+      const left = 60, right = 160; // inside bounds
+      const W = right-left;
+      const steps = 8;
+      const dx = W/steps;
+      let d = `M ${left} ${y}`;
+      for(let i=0;i<=steps;i++){
+        const x = left + i*dx;
+        const t = (i/steps)*Math.PI*2 + k;
+        const yy = y + Math.sin(t)*amp;
+        d += ` L ${x} ${yy}`;
+      }
+      // close to bottom
+      d += ` L ${right} ${bottleBottom} L ${left} ${bottleBottom} Z`;
+      return d;
+    }
+    let t0 = performance.now();
+    function updateWavePaths(){
+      const now = performance.now();
+      const dt = (now - t0) / 1000;
+      const k1 = dt * 1.6;
+      const k2 = dt * 1.1 + Math.PI/3;
+      const level = bottleBottom - (bottleBottom - bottleTop) * (state.fill/100);
+      wave1.setAttribute('d', wavePath(100, 7, level, k1));
+      wave2.setAttribute('d', wavePath(100, 12, level+3, k2));
+      // Slight bob
+      const bob = Math.sin(dt*2) * 1.5;
+      wavesGroup.setAttribute('transform', `translate(0, ${bob.toFixed(2)})`);
+      requestAnimationFrame(updateWavePaths);
+    }
+    function microPulse(){
+      // tiny pulse effect for feedback
+      wavesGroup.animate([{transform:'scale(1)'},{transform:'scale(1.02)'},{transform:'scale(1)'}], {duration:250, easing:'ease-out'});
+    }
+    fillSlider.addEventListener('input', (e)=>{
+      state.fill = Number(e.target.value);
+      persistConfig();
+    });
+
+    // Hydration tracker
+    function loadHydration(){
+      try{
+        const raw = localStorage.getItem('normalHydration');
+        if(!raw) return;
+        const obj = JSON.parse(raw);
+        if(obj.goal) state.goal = Number(obj.goal);
+        if(obj.consumed!=null) state.consumed = Number(obj.consumed);
+        goalInput.value = state.goal;
+        consumedInput.value = state.consumed;
+      }catch(e){}
+      updateHydrationUI();
+    }
+    function saveHydration(){
+      localStorage.setItem('normalHydration', JSON.stringify({goal: state.goal, consumed: state.consumed}));
+    }
+    function updateHydrationUI(){
+      state.goal = Math.max(500, Math.round(Number(goalInput.value)||2000));
+      state.consumed = Math.max(0, Math.round(Number(consumedInput.value)||0));
+      const pct = clamp(state.consumed / state.goal, 0, 1);
+      const dash = 314; // 2πr with r=50
+      ringProgress.style.strokeDashoffset = (dash * (1 - pct) === 0 ? 0.001 : dash * (1 - pct));
+      pctLabel.textContent = Math.round(pct*100) + '%';
+      mlLabel.textContent = `${state.consumed} / ${state.goal} ml`;
+      // Save
+      saveHydration();
+    }
+    // Quick add buttons
+    document.querySelectorAll('.meter .btn[data-add]').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const delta = Number(btn.dataset.add);
+        state.lastDelta = delta;
+        consumedInput.value = clamp(Number(consumedInput.value||0)+delta, 0, 20000);
+        updateHydrationUI();
+      });
+    });
+    undoBtn.addEventListener('click', ()=>{
+      if(!state.lastDelta) return;
+      consumedInput.value = clamp(Number(consumedInput.value||0)-state.lastDelta, 0, 20000);
+      state.lastDelta = 0;
+      updateHydrationUI();
+    });
+    resetHydroBtn.addEventListener('click', ()=>{
+      state.lastDelta = 0;
+      consumedInput.value = 0;
+      updateHydrationUI();
+    });
+    goalInput.addEventListener('input', updateHydrationUI);
+    consumedInput.addEventListener('input', updateHydrationUI);
+
+    // Init
+    function init(){
+      loadConfig();
+      updatePrice();
+      setAccent(state.accent1, state.accent2);
+      requestAnimationFrame(updateWavePaths);
+      loadHydration();
+    }
+    init();
+  </script>
+</body>
+</html>
